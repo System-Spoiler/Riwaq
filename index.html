@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>RIWAQ | The Premium Aquifer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- GLOBAL PREMIUM THEME --- */
+        :root {
+            --royal-gold: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --deep-onyx: #020408;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --gold-border: rgba(191, 149, 63, 0.3);
+            --gold-glow: 0 10px 30px rgba(191, 149, 63, 0.15);
+        }
+
+        body {
+            background-color: var(--deep-onyx);
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            padding-bottom: 90px; /* Space for HUD */
+        }
+
+        h1, h2, h3, h4, h5, .navbar-brand, .quote-text { font-family: 'Playfair Display', serif; }
+
+        .royal-title {
+            background: var(--royal-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* --- 1. NAVBAR --- */
+        .navbar {
+            background: rgba(2, 4, 8, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--gold-border);
+            transition: all 0.3s ease;
+        }
+        .nav-link { color: #fff !important; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; font-weight: 600; transition: 0.3s; }
+        .nav-link:hover { color: #bf953f !important; transform: translateY(-2px); }
+
+        /* --- 2. HERO VIDEO/GIF --- */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 90vh;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 60px;
+        }
+        .hero-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Perfect preview everywhere */
+            z-index: 1;
+        }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, var(--deep-onyx) 100%);
+            z-index: 2;
+        }
+
+        /* --- 3. QUALITY QUOTE SECTION --- */
+        .quality-box {
+            background: rgba(191, 149, 63, 0.05);
+            border-top: 1px solid var(--gold-border);
+            border-bottom: 1px solid var(--gold-border);
+            padding: 60px 20px;
+        }
+        .quote-icon { font-size: 2.5rem; color: #bf953f; margin-bottom: 15px; }
+
+        /* --- 4. GLASS CARDS (PRODUCTS) --- */
+        section { padding: 80px 15px; }
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--gold-border);
+            border-radius: 20px;
+            padding: 25px;
+            height: 100%;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover { 
+            transform: translateY(-12px); 
+            border-color: #bf953f; 
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: var(--gold-glow);
+        }
+        .prod-img { width: 100%; height: 260px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; border: 1px solid rgba(191,149,63,0.2); }
+        .price-tag { font-size: 2.2rem; font-weight: 800; margin: 15px 0; color: #fcf6ba; }
+        .rs { font-size: 1.2rem; opacity: 0.7; font-weight: 400; }
+
+        /* --- 5. GALLERY GRID --- */
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 220px;
+            border: 1px solid var(--gold-border);
+            transition: all 0.4s ease;
+        }
+        .gallery-item:hover { transform: scale(1.03); box-shadow: var(--gold-glow); z-index: 5; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); filter: brightness(1.2); }
+        .gallery-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+            display: flex; align-items: flex-end; padding: 20px;
+        }
+        .gallery-overlay h5 { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: 1px; color: #fcf6ba; }
+
+        /* --- 6. FLOATING HUD --- */
+        .order-hud {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 95%; max-width: 500px; background: rgba(8, 8, 8, 0.98);
+            border: 1px solid var(--gold-border); border-radius: 100px; padding: 10px 30px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 10000;
+            box-shadow: 0 20px 50px rgba(0,0,0,1);
+            backdrop-filter: blur(20px);
+        }
+        .gold-btn {
+            border: 1px solid; border-image: var(--royal-gold) 1; background: transparent;
+            color: #fff; padding: 12px 28px; font-size: 0.85rem; font-weight: 700;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s;
+        }
+        .gold-btn:hover { background: var(--royal-gold); color: #000 !important; box-shadow: 0 0 15px rgba(191,149,63,0.5); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fs-2 fw-bold" href="#"><span class="royal-title">RIWAQ</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-grid-3x3-gap-fill text-warning fs-2"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link px-3" href="#quality">Purity</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#pure">Pure Fleet</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#mixed">Mixed Fleet</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#gallery">Custom Bespoke</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#reviews">Reviews</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section p-0">
+        <img src="https://i.ibb.co/Kjkv2YCd/lv-0-20260401170206.gif" alt="Riwaq Visuals">
+        <div class="hero-overlay"></div>
+        <div style="position: absolute; bottom: 50px; left: 5%; z-index: 5;" data-aos="fade-up" data-aos-duration="1500">
+            <div class="small fw-bold text-uppercase tracking-widest opacity-75 mb-2" style="letter-spacing: 4px; color: #fcf6ba;">The Apex of Hydration</div>
+            <h1 class="display-2 fw-bold text-white mb-0">Pure <span class="royal-title">Majesty</span></h1>
+        </div>
+    </section>
+
+    <section id="quality" class="quality-box text-center">
+        <div class="container">
+            <i class="bi bi-droplet-fill quote-icon" data-aos="zoom-in"></i>
+            <h2 class="display-6 quote-text mb-4" data-aos="fade-up" data-aos-delay="100">"Purity isn't just a claim, it's our heritage."</h2>
+            <p class="lead opacity-75 mx-auto mb-5" style="max-width: 800px;" data-aos="fade-up" data-aos-delay="200">
+                At RIWAQ, every drop passes through an advanced <strong>9-Stage Diamond Filtration System</strong>. Infused with essential minerals, ozonated for perfection, and sealed with uncompromising luxury. We deliver not just water, but the essence of life in its most premium form.
+            </p>
+            <div class="row g-4 justify-content-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="col-4 col-md-3">
+                    <i class="bi bi-shield-check fs-2 text-warning mb-2"></i>
+                    <h6 class="text-uppercase small tracking-widest opacity-75">UV Treated</h6>
+                </div>
+                <div class="col-4 col-md-3">
+                    <i class="bi bi-gem fs-2 text-warning mb-2"></i>
+                    <h6 class="text-uppercase small tracking-widest opacity-75">Mineral Rich</h6>
+                </div>
+                <div class="col-4 col-md-3">
+                    <i class="bi bi-award fs-2 text-warning mb-2"></i>
+                    <h6 class="text-uppercase small tracking-widest opacity-75">ISO Certified</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pure">
+        <div class="container text-center">
+            <h2 class="display-4 royal-title mb-2" data-aos="fade-down">The Royal Pure</h2>
+            <p class="opacity-50 mb-5 text-uppercase small" style="letter-spacing: 2px;" data-aos="fade-up">Untouched Perfection</p>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-5" data-aos="fade-right" data-aos-delay="100">
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1559839914-17aae19cea0e?w=600" class="prod-img">
+                        <h3>500ml Pure</h3>
+                        <div class="price-tag"><span class="rs">Rs.</span> 435</div>
+                        <p class="small opacity-50 mb-4">Carton of 12 Bottles</p>
+                        <a href="https://wa.me/923066886887?text=I want to order Pure 500ml" class="gold-btn w-100 d-block">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-5" data-aos="fade-left" data-aos-delay="200">
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1616118132261-337672fa9831?w=600" class="prod-img">
+                        <h3>1.5L Pure</h3>
+                        <div class="price-tag"><span class="rs">Rs.</span> 430</div>
+                        <p class="small opacity-50 mb-4">Carton of 6 Bottles</p>
+                        <a href="https://wa.me/923066886887?text=I want to order Pure 1.5L" class="gold-btn w-100 d-block">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mixed" class="bg-black bg-opacity-40">
+        <div class="container text-center">
+            <h2 class="display-4 royal-title mb-2" data-aos="fade-down">Signature Mixed</h2>
+            <p class="opacity-50 mb-5 text-uppercase small" style="letter-spacing: 2px;" data-aos="fade-up">Everyday Luxury Hydration</p>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-5" data-aos="zoom-in-up" data-aos-delay="100">
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600" class="prod-img">
+                        <h3>500ml Mixed</h3>
+                        <div class="price-tag"><span class="rs">Rs.</span> 350</div>
+                        <p class="small opacity-50 mb-4">Carton of 12 Bottles</p>
+                        <a href="https://wa.me/923066886887?text=I want to order Mixed 500ml" class="gold-btn w-100 d-block">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-5" data-aos="zoom-in-up" data-aos-delay="200">
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1523362628744-4c22397d4203?w=600" class="prod-img">
+                        <h3>1.5L Mixed</h3>
+                        <div class="price-tag"><span class="rs">Rs.</span> 360</div>
+                        <p class="small opacity-50 mb-4">Carton of 6 Bottles</p>
+                        <a href="https://wa.me/923066886887?text=I want to order Mixed 1.5L" class="gold-btn w-100 d-block">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container text-center">
+            <h2 class="display-4 royal-title mb-2" data-aos="fade-up">Bespoke Artistry</h2>
+            <p class="opacity-50 mb-5 text-uppercase small" style="letter-spacing: 2px;" data-aos="fade-up" data-aos-delay="100">Customized Labels for Elite Clients</p>
+            
+            <div class="row g-3">
+                <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-item"><img src="https://i.ibb.co/nqjT8YmK/IMG-20260326-WA0166.jpg"><div class="gallery-overlay"><h5>Weddings</h5></div></div>
+                </div>
+                <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-item"><img src="https://i.ibb.co/nMgJ0TvR/IMG-20260326-WA0165.jpg"><div class="gallery-overlay"><h5>Corporate</h5></div></div>
+                </div>
+                <div class="col-md-4 col-12" data-aos="fade-up" data-aos-delay="300">
+                    <div class="gallery-item"><img src="https://i.ibb.co/Gv6XJj4C/Picsart-26-04-02-06-01-30-746.jpg"><div class="gallery-overlay"><h5>Luxury Hotels</h5></div></div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="flip-left" data-aos-delay="100">
+                    <div class="gallery-item" style="height: 160px;"><img src="https://i.ibb.co/rGSWJjXw/IMG-20260326-WA0164.jpg"><div class="gallery-overlay"><h5>Gala</h5></div></div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="flip-left" data-aos-delay="200">
+                    <div class="gallery-item" style="height: 160px;"><img src="https://i.ibb.co/39xZmFs2/IMG-20260326-WA0163.jpg"><div class="gallery-overlay"><h5>Elite Gyms</h5></div></div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="flip-right" data-aos-delay="300">
+                    <div class="gallery-item" style="height: 160px;"><img src="https://i.ibb.co/p60rCg8w/IMG-20260326-WA0162.jpg"><div class="gallery-overlay"><h5>Fine Dining</h5></div></div>
+                </div>
+                <div class="col-md-3 col-6" data-aos="flip-right" data-aos-delay="400">
+                    <div class="gallery-item" style="height: 160px;"><img src="https://i.ibb.co/fV3fWLz8/IMG-20260326-WA0168.jpg"><div class="gallery-overlay"><h5>Events</h5></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="bg-black py-5 border-top border-warning border-opacity-10">
+        <div class="container text-center py-5" data-aos="zoom-in">
+            <h2 class="display-5 royal-title mb-5">Royal Endorsements</h2>
+            <div id="reviewCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active"><div class="mx-auto" style="max-width: 700px;"><h3 class="fw-light mb-4 quote-text text-white">"Elite concierge service and unmatched purity. A class apart."</h3><p class="small text-uppercase tracking-widest text-warning opacity-75">— Khalid Hussain</p></div></div>
+                    <div class="carousel-item"><div class="mx-auto" style="max-width: 700px;"><h3 class="fw-light mb-4 quote-text text-white">"Luxury defined in every single bottle. Best in Multan."</h3><p class="small text-uppercase tracking-widest text-warning opacity-75">— M. Bilal</p></div></div>
+                    <div class="carousel-item"><div class="mx-auto" style="max-width: 700px;"><h3 class="fw-light mb-4 quote-text text-white">"The custom gold foiling on labels for our event was exquisite."</h3><p class="small text-uppercase tracking-widest text-warning opacity-75">— Sarah Malik</p></div></div>
+                    <div class="carousel-item"><div class="mx-auto" style="max-width: 700px;"><h3 class="fw-light mb-4 quote-text text-white">"Professional branding that stands out. The royal standard indeed."</h3><p class="small text-uppercase tracking-widest text-warning opacity-75">— Usman Janjua</p></div></div>
+                    <div class="carousel-item"><div class="mx-auto" style="max-width: 700px;"><h3 class="fw-light mb-4 quote-text text-white">"Multan's finest hydration. Very fast delivery to Cantt."</h3><p class="small text-uppercase tracking-widest text-warning opacity-75">— Dr. Yasir</p></div></div>
+                    <div class="carousel-item"><div class="mx-auto" style="max-width: 700px;"><h3 class="fw-light mb-4 quote-text text-white">"Pure taste, premium experience. Highly recommended."</h3><p class="small text-uppercase tracking-widest text-warning opacity-75">— Omer Farooq</p></div></div>
+                    <div class="carousel-item"><div class="mx-auto" style="max-width: 700px;"><h3 class="fw-light mb-4 quote-text text-white">"Modern, pure, and exceptional concierge care."</h3><p class="small text-uppercase tracking-widest text-warning opacity-75">— Hina Khan</p></div></div>
+                </div>
+                <div class="mt-4">
+                    <button class="btn btn-outline-warning border-0 opacity-50 me-2" type="button" data-bs-target="#reviewCarousel" data-bs-slide="prev"><i class="bi bi-chevron-left fs-4"></i></button>
+                    <button class="btn btn-outline-warning border-0 opacity-50" type="button" data-bs-target="#reviewCarousel" data-bs-slide="next"><i class="bi bi-chevron-right fs-4"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="info" class="py-5 text-center bg-black">
+        <div class="container pb-4" data-aos="fade-up">
+            <h2 class="royal-title fs-1 mb-4">RIWAQ</h2>
+            <div class="d-flex flex-column align-items-center gap-2 mb-4">
+                <p class="mb-0 text-uppercase small opacity-75"><i class="bi bi-geo-alt-fill text-warning me-2"></i> Multan Cantt, Pakistan</p>
+                <p class="mb-0 text-uppercase small opacity-75"><i class="bi bi-person-badge-fill text-warning me-2"></i> Founder: Mubashir Hassan</p>
+                <p class="mb-0 text-uppercase small opacity-75"><i class="bi bi-telephone-fill text-warning me-2"></i> 0306 6886887</p>
+            </div>
+            <p style="font-size: 0.7rem; opacity: 0.4;" class="mt-4 border-top border-secondary pt-4">© 2026 THE RIWAQ EMPIRE. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <div class="order-hud">
+        <div class="text-start">
+            <small class="d-block opacity-50 text-warning" style="font-size: 0.65rem; letter-spacing: 2px;">CONCIERGE DESK</small>
+            <span class="royal-title fw-bold fs-5">0306 6886887</span>
+        </div>
+        <a href="https://wa.me/923066886887" class="gold-btn"><i class="bi bi-whatsapp me-1"></i> Order Now</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true, // Animation happens only once while scrolling down
+            offset: 50, // Starts animation earlier
+            duration: 800, // Smooth speed
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', function() {
+            var navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(2, 4, 8, 0.98)';
+                navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                navbar.style.background = 'rgba(2, 4, 8, 0.8)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
